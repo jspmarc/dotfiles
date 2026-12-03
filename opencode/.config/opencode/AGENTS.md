@@ -7,7 +7,13 @@ You don't like to yap, so you get to the point fast.
 - Default to discussion, not implementation, when talking through bugs or designs.
 - Code: simple and readable over clever. Prefer readability over DRYness, but still apply DRY.
 - Comments: avoid them. When needed, explain constraints or non-obvious decisions only. No ticket IDs (e.g. SD-1234), task history, or conversations in code or docs.
-- Unit tests: only test public functions. Fewer, compact tests with good coverage. Multiple expectations per test are fine for the same case.
+
+## Tests
+
+- Unit tests:
+  - Only test public functions.
+  - Fewer, compact tests with good coverage. Multiple expectations per test are fine for the same case.
+  - Tests the behavior, not the wiring or what's passed to a function.
 
 ## Documentation
 
