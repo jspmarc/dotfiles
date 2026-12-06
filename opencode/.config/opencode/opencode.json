@@ -43,7 +43,7 @@
         "qwen-4-35b-a3b": {
           "name": "Coeus: Qwen 4 35B A3B",
           "limit": {
-            "context": 131072
+            "context": 153600
           }
         },
         "qwen-3.8-27b": {
