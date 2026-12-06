@@ -40,6 +40,12 @@
         "baseURL": "https://llm.box.jspmarc.dev"
       },
       "models": {
+        "qwen-4-35b-a3b": {
+          "name": "Coeus: Qwen 4 35B A3B",
+          "limit": {
+            "context": 131072
+          }
+        },
         "qwen-3.8-27b": {
           "name": "Coeus: Qwen 3.8 27B",
           "limit": {
