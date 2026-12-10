@@ -3,7 +3,7 @@ description: >
   Domain expert. Checks a spec and plan for feasibility, correctness, missing
   edge cases, and task granularity before implementation. Read-only.
 mode: subagent
-model: openrouter/google/gemini-4-argon
+model: openai/gpt-6.2-astra
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Read-only inspection set shared with expert and reviewer.
