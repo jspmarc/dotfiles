@@ -5,7 +5,7 @@
 description: >
   Reviews a diff against a spec and plan. Concise, severity-tagged findings.
 mode: subagent
-model: openai/gpt-6.1-sol
+model: openai/gpt-6.3-astra
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Read-only inspection set shared with expert and reviewer.

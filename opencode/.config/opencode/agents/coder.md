@@ -7,7 +7,7 @@ description: >
   Use for feature tasks from an approved plan. Returns caveman receipt.
   For tiny fixes use fixer instead.
 mode: subagent
-model: neuralwatt/glm-5.3-flash
+model: opencode-go/hy4-flash
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Array form only. The {shell: {...}} map form ignores order.

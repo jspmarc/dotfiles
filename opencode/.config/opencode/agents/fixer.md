@@ -6,7 +6,7 @@ description: >
   Surgical 1-2 file edit for review fixes and small verify failures.
   Hard refuses 3+ file scope. Returns caveman diff receipt.
 mode: subagent
-model: neuralwatt/qwen3.6-35b
+model: coeus/qwen-4-35b-a3b
 permissions:
   - action: shell
     resource: "*"
