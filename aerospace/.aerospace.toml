@@ -1,3 +1,4 @@
+config-version = 2
 # Many other configs: https://www.josean.com/posts/how-to-setup-aerospace-tiling-window-manager
 
 # Place a copy of this config to ~/.aerospace.toml
