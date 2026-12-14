@@ -212,24 +212,24 @@ Answer questions and give hints when asked. When the user says done, dispatch `r
 
 ## 8. Hand-off
 
-Give a reading guide:
+Give a short status. On the small path, use the change title instead of `M<n>`.
 
 ```
-Reading guide: M<n> <title> (<files> files, +<added> −<removed>)
-
-Read in this order:
-1. <path> (new): <what it does and why, one line>
-2. <path:lines>: <what changed and why, one line>
+M<n> done: <title> (<files> files, +<added> −<removed>)
 
 Look closely at:
 - <path:line>: <risk, or a decision the user should confirm>
 
-ACs: AC-1 ✅ <check> · AC-2 ❌ <reason>
+ACs: AC-1 ✅ · AC-2 ❌ <reason>
 Checks: <command> → exit <code> (<totals>)
 Not run: <check> (<reason>)
+
+Ask for a walkthrough if you want one.
 ```
 
-Order files so each one makes sense after the ones before it. Point to 2–3 spots that need human eyes. Report unexecuted checks as `not run`, never as passed.
+Point to 2–3 spots that need human eyes. Report unexecuted checks as `not run`, never as passed.
+
+Walkthrough, only when the user asks: list the changed files in reading order, one line each on what changed and why. Order them so each file makes sense after the ones before it. Follow the user's request when they ask for a custom one, for example one area only or a given starting point.
 
 Then ask: "Anything to change in what M<n> does?"
 - Changes → add tasks to this milestone and go back to waves. If the answer affects later milestones, update `spec.md` too.
