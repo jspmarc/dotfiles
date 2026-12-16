@@ -90,6 +90,6 @@
     "./plugins/caveman"
   ],
   "agents": {
-    "explore": { "model": "neuralwatt/qwen3.6-35b" }
+    "explore": { "model": "opencode-go/muse-ember-1.1-free" }
   }
 }
