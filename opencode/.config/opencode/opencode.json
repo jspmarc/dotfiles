@@ -91,5 +91,8 @@
   ],
   "agents": {
     "explore": { "model": "opencode-go/muse-ember-1.1" }
+  },
+  "websearch": {
+    "provider": "random"
   }
 }
