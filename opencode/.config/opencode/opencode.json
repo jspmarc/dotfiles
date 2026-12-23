@@ -40,16 +40,16 @@
         "baseURL": "https://llm.box.jspmarc.dev"
       },
       "models": {
+        "muse-glimmer-1.5-30b": {
+          "name": "Coeus: Muse Glimmer 1.5 30B",
+          "limit": {
+            "context": 262144
+          }
+        },
         "qwen-4-35b-a3b": {
           "name": "Coeus: Qwen 4 35B A3B",
           "limit": {
             "context": 153600
-          }
-        },
-        "qwen-3.8-27b": {
-          "name": "Coeus: Qwen 3.8 27B",
-          "limit": {
-            "context": 131072
           }
         },
         "qwen-3.5-9b": {
