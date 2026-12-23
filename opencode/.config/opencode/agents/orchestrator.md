@@ -170,6 +170,10 @@ Task rules:
   - `contract` → fix the contract in `tasks.md`, then re-dispatch every task that uses it.
   - `needs: <command>` → run it yourself if `Limits` allows it; otherwise ask the user.
   - `scope` or `ambiguous` → resolve it. If the answer changes behavior, see Spec changes.
+  - `objection` → read the cited code. Never re-dispatch unchanged.
+    - The coder is right → fix the task or contract in `tasks.md`, then re-dispatch. If the fix changes behavior, see Spec changes.
+    - The task is right → re-dispatch once with `proceed as written: <reason>`.
+  - `note:` → read it with the wave's diff. Act only when it shows a real problem.
   - `regressed` → read the cause and the diff. Re-dispatch once with more context, or as `solo` when the cause is shared state. Still failing → stop and ask the user.
 
 ## Dispatch forms

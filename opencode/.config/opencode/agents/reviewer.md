@@ -5,7 +5,7 @@
 description: >
   Reviews a diff against spec.md and tasks.md. Concise, severity-tagged findings.
 mode: subagent
-model: openai/gpt-6.3-astra
+model: claude-agent/fable#high
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Read-only inspection set shared with expert and reviewer.
@@ -74,6 +74,7 @@ Order by severity first (🔴 → 🟡 → 🔵 → ❓), then file, then ascend
 - Change text given → flag behavior the change text does not ask for, and parts of it the diff does not do. Tag 🔴 bug.
 - Spec and tasks given → also flag spec mismatches and contract deviations: unmet AC, behavior the spec does not ask for, code that breaks a contract in `tasks.md`. Tag 🔴 bug.
 - Stubs that throw "not implemented" for tasks owned by `you` and still `todo` are expected. Do not flag them.
+- Flag a symbol that the diff exports or makes more visible when only test files use it and the spec, contracts, or change text do not ask for it. Tag 🟡 risk. Fix: test through the public API, or move the symbol to its own module.
 
 ## Tools
 

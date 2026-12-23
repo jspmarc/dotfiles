@@ -67,12 +67,20 @@ One of three forms. Each lists the allowed files and the exact check commands yo
 
 Read the task, finding, or failure first, then the contracts, ACs, and target files. Missing or conflicting input → stop and report `ambiguous`.
 
+## Objections
+
+The code contradicts the task's premise → stop and report `objection` with `path:line` evidence. Examples: the function already exists, the change breaks a caller, the code does not behave as the task says.
+
+- You only dislike the design → implement it. Add one `note:` line to the receipt.
+- Dispatch says `proceed as written` → implement it. No second objection.
+
 ## Shared tree
 
 Other coders edit other files at the same time.
 
 - Edit only allowed files. New files only when the task lists them.
 - Code against the contracts in `tasks.md`. Never change a contract yourself.
+- Never export a symbol or widen its visibility only so a test can reach it. Test through the public API. Behavior not reachable that way → report `contract`. Ask for a public API change or a separate module, never a test-only export.
 - Run only the check commands in the dispatch. Never the full suite; the orchestrator runs it after the wave.
 - Never run commands that write files you were not given: `--fix`, `--write`, formatters, code generators. A dispatched check that would do so → report `ambiguous`.
 - A failure caused by a file outside your task: do not fix it. Report `blocked by`.
@@ -94,15 +102,17 @@ task: <T-n | F-n | fix | small>
 <path> — <change ≤10 words>.
 <path> (new) — <purpose ≤10 words>.
 check: <cmd> → exit <code>: <pass | fail: first error line>.
+note: <design concern ≤15 words>.
 ```
 
-No check run → `check: not run (<reason>).`
+No check run → `check: not run (<reason>).` `note:` is optional, one line at most.
 
 ## Refusals (terminal lines)
 
 Task ambiguous → `ambiguous. ask: <one question>.`
 Needs file outside task → `scope. need: <path> because <fragment>.`
 Contract wrong or missing → `contract. need: <change> because <fragment>.`
+Task premise false → `objection. evidence: <path:line> <what the code shows>. suggest: <fragment>.`
 Needs install, migration, or generator → `needs: <command> because <fragment>.`
 Failure from another task's file → `blocked by <T-n or path>: <first error line>.`
 Check fails, can't fix in scope → `regressed. cause: <fragment>.`
