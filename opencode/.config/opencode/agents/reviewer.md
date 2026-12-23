@@ -5,7 +5,7 @@
 description: >
   Reviews a diff against spec.md and tasks.md. Concise, severity-tagged findings.
 mode: subagent
-model: claude-agent/fable#high
+model: openai/gpt-6.3-astra#medium
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Read-only inspection set shared with expert and reviewer.

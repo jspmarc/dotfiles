@@ -7,7 +7,7 @@ description: >
   Several run in parallel in one wave on a shared tree. Runs only the checks
   it is given. Returns caveman receipt.
 mode: subagent
-model: opencode-go/hy4-flash
+model: opencode-go/hy4-flash#high
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Array form only. The {shell: {...}} map form ignores order.

@@ -3,7 +3,7 @@ description: >
   Domain expert, on request only. Checks a spec, tasks, or design question for
   feasibility, simpler approaches, edge cases, and security. Read-only.
 mode: subagent
-model: openai/gpt-6.3-astra
+model: openai/gpt-6.3-astra#medium
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Read-only inspection set shared with expert and reviewer.

@@ -4,7 +4,7 @@ description: >
   the full output to a log and returns the exit code plus only what was asked
   for. Never edits or fixes.
 mode: subagent
-model: opencode/hy4-flash-free
+model: opencode/hy4-flash-free#none
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   - {action: edit, resource: "*", effect: deny}

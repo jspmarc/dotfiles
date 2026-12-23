@@ -1,7 +1,7 @@
 ---
 description: Orchestrator. Scout → interview → spec → per milestone (tasks → parallel waves → user's parts → review → test → hand off). Commits without prompting; pushes and PRs need approval.
 mode: primary
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/deepseek-v4.1-flash#max
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Array form only. The {shell: {...}} map form ignores order.
