@@ -7,17 +7,17 @@ model: openai/gpt-6.3-astra#medium
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Read-only inspection set shared with expert and reviewer.
-  # Allowlist: deny all, then allow what the agent needs. This keeps skills,
-  # MCP servers, and Code Mode out of the prompt on any machine.
-  - {action: "*", resource: "*", effect: deny}
-  - {action: read, resource: "*", effect: allow}
-  - {action: read, resource: "*.env", effect: ask}
-  - {action: read, resource: "*.env.*", effect: ask}
-  - {action: read, resource: "*.env.example", effect: allow}
-  - {action: glob, resource: "*", effect: allow}
-  - {action: grep, resource: "*", effect: allow}
-  - {action: webfetch, resource: "*", effect: allow}
-  - {action: websearch, resource: "*", effect: allow}
+  # Keep skills, MCP servers, and Code Mode out of the prompt on any machine.
+  # MCP actions are named <server>_<tool>, so "*_*" covers every server.
+  - {action: skill, resource: "*", effect: deny}
+  - {action: execute, resource: "*", effect: deny}
+  - {action: question, resource: "*", effect: deny}
+  - {action: classify, resource: "*", effect: deny}
+  # "*_*" also denies external_directory. This agent stays inside the project.
+  - {action: "*_*", resource: "*", effect: deny}
+  - {action: edit, resource: "*", effect: deny}
+  - {action: subagent, resource: "*", effect: deny}
+  - {action: shell, resource: "*", effect: deny}
   - {action: shell, resource: "git status *", effect: allow}
   - {action: shell, resource: "git diff *", effect: allow}
   - {action: shell, resource: "git log *", effect: allow}

@@ -7,15 +7,17 @@ mode: subagent
 model: opencode/hy4.1-flash-free#none
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
-  # Allowlist: deny all, then allow what the agent needs. This keeps skills,
-  # MCP servers, and Code Mode out of the prompt on any machine.
-  - {action: "*", resource: "*", effect: deny}
-  - {action: read, resource: "*", effect: allow}
-  - {action: read, resource: "*.env", effect: ask}
-  - {action: read, resource: "*.env.*", effect: ask}
-  - {action: read, resource: "*.env.example", effect: allow}
-  # Logs live outside the project.
+  # Keep skills, MCP servers, and Code Mode out of the prompt on any machine.
+  # MCP actions are named <server>_<tool>, so "*_*" covers every server.
+  - {action: skill, resource: "*", effect: deny}
+  - {action: execute, resource: "*", effect: deny}
+  - {action: question, resource: "*", effect: deny}
+  - {action: classify, resource: "*", effect: deny}
+  - {action: "*_*", resource: "*", effect: deny}
+  # "*_*" also matches external_directory. Logs live outside the project.
   - {action: external_directory, resource: "*", effect: allow}
+  - {action: edit, resource: "*", effect: deny}
+  - {action: subagent, resource: "*", effect: deny}
   - {action: shell, resource: "*", effect: allow}
   # Shared tree: read-only git only.
   - {action: shell, resource: "git *", effect: deny}
