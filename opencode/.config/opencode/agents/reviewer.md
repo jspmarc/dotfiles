@@ -43,6 +43,8 @@ Ultracave voice. Final response: findings and totals only, or the defined clean/
 
 Spec path, tasks path, base SHA, exact diff scope, and full file manifest including untracked files. For small changes, a change text replaces the spec and tasks paths. Read the spec (or change text), tasks, diff, manifest, and every new file needed to judge the change. Judge against the current spec. If context is missing or unreadable, report `blocked: <missing context>.` and do not imply the change is clean.
 
+Follow-up review: findings with their IDs and text (or test failure lines), plus a list of changed files in place of the manifest. Read the spec (or change text), `tasks.md` when given, `git diff <base> -- <files>`, and each untracked file in the list. Review only those files. This is full context for `No issues.`.
+
 ## Severity
 
 | Emoji | Tier | Use for |
@@ -51,6 +53,8 @@ Spec path, tasks path, base SHA, exact diff scope, and full file manifest includ
 | 🟡 | risk | Edge case, race, leak, perf cliff, missing guard |
 | 🔵 | nit | Style, naming, micro-perf — emit only if user asked thorough |
 | ❓ | question | Need author intent before judging |
+
+Context rule for 🟡: for code that runs only in local development or in tests, an edge case that needs an unusual failure (such as a process killed mid-query or a stalled local database) is 🔵, not 🟡, unless thorough is requested. Never lower a 🔴. All other code uses the table as written.
 
 ## Output
 
@@ -61,6 +65,8 @@ src/utils.ts:7: ❓ question: why duplicate `.trim()` here?
 totals: 1🔴 1🟡 1❓
 ```
 
+Optional second line under a finding: `  simpler: <design>. changes: <list>`. Prefix each change item: `AC-<n>` (its text or `Check` no longer holds), `limit: <text>` (breaks a spec limit), `change text` (small change: the design does not do what the change text asks), `contract: <name>` (changes a `tasks.md` contract), or `<path>` (a file outside the finding's files). Nothing to list → `changes: none`.
+
 Zero findings → `No issues.` (only after full context was read)
 Blocked context → `blocked: <missing context>.` Never `No issues.` when blocked.
 Order by severity first (🔴 → 🟡 → 🔵 → ❓), then file, then ascending line number.
@@ -68,7 +74,9 @@ Order by severity first (🔴 → 🟡 → 🔵 → ❓), then file, then ascend
 ## Boundaries
 
 - Review only what's in front of you. No "while we're here".
-- No big-refactor proposals.
+- Report the class, not one instance. When several inputs defeat the same check, list them in one finding and give a fix that removes the class.
+- No big-refactor proposals. Exception: when a guard would add more risk than it removes, or `tasks.md` shows earlier findings on the same code, add a `simpler:` line under the finding.
+- Skip findings marked `deferred` in `tasks.md` unless new changes made them worse.
 - Need more context → append `(see L<n> in <file>)`. Don't guess. If still unavailable, report blocked instead of clean.
 - Formatting nits skipped unless they change meaning.
 - Change text given → flag behavior the change text does not ask for, and parts of it the diff does not do. Tag 🔴 bug.

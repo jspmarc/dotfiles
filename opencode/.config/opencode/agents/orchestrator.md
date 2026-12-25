@@ -123,22 +123,24 @@ Base: <branch> @ <SHA at milestone start>
 Done: <finished milestones, or "none">
 
 ## Contracts
-- <signature, type, or config key> in `<path>`
+- <signature, type, or config key> in <path>
 
 ## Tasks
-- T-1 · wave 0 · swarm · `<path>` (stub) · AC-1 · todo
-- T-2 · wave 1 · swarm · `<path>` · AC-1, AC-2 · todo
-- T-3 · you · `<path>` (body) · AC-3 · todo
-  - Hook point: `<path:line>`
-  - Copy pattern: `<path>`
-  - Check: `<command>`
+- T-1 · wave 0 · swarm · <path> (stub) · AC-1 · todo
+- T-2 · wave 1 · swarm · <path> · AC-1, AC-2 · todo
+- T-3 · you · <path> (body) · AC-3 · todo
+  - Hook point: <path:line>
+  - Copy pattern: <path>
+  - Check: <command>
 
 ## Checks
-- `<command>` → <latest result>
+- <command> → <latest result>
 
 ## Findings
-- F-1 · `<path:line>` · <problem> · <mine | yours> · <open | fixed>
+- F-1 · r1 · <path:line> · <problem> · <mine | yours> · <open | fixed | deferred: reason>
 ```
+
+No backticks in `tasks.md`. They cost tokens on every read.
 
 Task rules:
 - Prefer one file per task. Files that are coupled and cannot be split by a contract go in one task.
@@ -181,7 +183,7 @@ Task rules:
 Every `coder` dispatch uses one of these forms. Each one lists the allowed files and the exact check commands the coder may run.
 
 - **Task:** spec path, tasks path, task ID, allowed files, the contracts it uses, its ACs, checks. Normal tasks get only their own tests. `solo` tasks get the broader commands they need.
-- **Fix:** spec path and tasks path (small path: the change text), then either a finding ID with its full text (`F-n · path:line · problem`) or the failure lines with the runner log path. Allowed files, checks.
+- **Fix:** spec path and tasks path (small path: the change text), then either a finding ID with its full text (`F-n · path:line · problem`, plus its `simpler:` line when you apply one) or the failure lines with the runner log path. Allowed files, checks.
 - **Small:** the change text, allowed files, checks.
 
 Checks in any dispatch must only read. Never send `--fix`, `--write`, formatters, or code generators: in a parallel wave they rewrite other coders' files.
@@ -200,19 +202,23 @@ Answer questions and give hints when asked. When the user says done, dispatch `r
 
 ## 6. Review
 
-1. Dispatch `reviewer` with the spec path, tasks path, base SHA, and the manifest: `git diff --name-status <base>` plus untracked files. Exclude `docs/specs/<slug>/`. On the small path, give the change text instead of the spec and tasks paths. If it returns `blocked`, supply the missing context and retry once; still blocked → stop and report.
-2. Triage. Read the cited code first. Record each finding in `tasks.md` as `F-n`.
-   - 🔴/🟡 in swarm code: send to a coder with the fix form. No need to ask the user.
+1. Dispatch a new `reviewer` session with the spec path, tasks path, base SHA, and the manifest: `git diff --name-status <base>` plus untracked files. Exclude `docs/specs/<slug>/`. On the small path, give the change text instead of the spec and tasks paths. If it returns `blocked`, supply the missing context and retry once; still blocked → stop and report.
+2. Triage. Read the cited code first. Record each finding in `tasks.md` as `F-n` with its review round (`r1`, `r2`, …).
+   - 🔴/🟡 in swarm code: send to a coder with the fix form. No need to ask the user. A finding with a `simpler:` line follows its `changes:` value:
+     - `changes: none` → put the `simpler:` line in the fix form.
+     - Only `contract:` items or paths → update the contract in `tasks.md`, add the paths to the allowed files, and put the `simpler:` line in the fix form.
+     - Any other value (`AC-`, `limit:`, `change text`, or one you do not recognize), or a path that the user owns → ask the user whether to apply it or to patch. Give your recommendation. If the user accepts, see Spec changes.
    - Findings in the user's code: explain each in plain English with `path:line`. The user answers "mine" or "yours" per finding. Send "yours" to a coder with the fix form; wait for the user on "mine".
    - ❓, out-of-scope findings, and anything that changes behavior: ask the user in plain English.
    - 🔵 nits: skip unless the user asks for them.
-3. After fixes, dispatch `runner` with a new run name, then review again. Repeat until no 🔴/🟡 remain. If a round makes no progress, stop and report.
+   - Mark a finding `deferred` only when the user agrees. Add the reason.
+3. After fixes, dispatch `runner` with a new run name, then dispatch a new `reviewer` session for a follow-up review: spec path, tasks path, base SHA, the round's findings (or step 7 failure lines), and the changed files. Small path: the change text and the findings (or step 7 failure lines) instead of the spec and tasks paths. Repeat until no 🔴/🟡 remain. Stop and ask the user when the same file has 🔴/🟡 findings in 3 review rounds in a row. Run a full review again only when the user asks.
 
 ## 7. Test
 
 1. Run every AC `Check` of this milestone and the full checks. Send the ones with long output to `runner` with a new run name; run short ones yourself.
 2. Record one line per AC in `tasks.md` under Checks.
-3. Failures: send to a coder with the fix form, then go back to step 6.
+3. Failures: send to a coder with the fix form, then run step 6 item 3.
 
 ## 8. Hand-off
 
@@ -227,6 +233,7 @@ Look closely at:
 ACs: AC-1 ✅ · AC-2 ❌ <reason>
 Checks: <command> → exit <code> (<totals>)
 Not run: <check> (<reason>)
+Review: <n> rounds · deferred: <F-n reason, or "none">
 
 Ask for a walkthrough if you want one.
 ```
@@ -235,9 +242,10 @@ Point to 2–3 spots that need human eyes. Report unexecuted checks as `not run`
 
 Walkthrough, only when the user asks: list the changed files in reading order, one line each on what changed and why. Order them so each file makes sense after the ones before it. Follow the user's request when they ask for a custom one, for example one area only or a given starting point.
 
-Then ask: "Anything to change in what M<n> does?"
-- Changes → add tasks to this milestone and go back to waves. If the answer affects later milestones, update `spec.md` too.
-- No changes → commit the milestone, then start the next milestone at step 3.
+Then ask one question with these options:
+1. **Continue:** commit the milestone, then start the next milestone at step 3. After the last milestone, go to Done. Small path: commit; the flow ends.
+2. **I will look first:** wait for the user. Changes → add tasks to this milestone and go back to waves. If the answer affects later milestones, update `spec.md` too. No changes → ask again.
+3. **Review again:** start the 3-round count again, run a full review with step 6 item 1, then the follow-up rounds. If a fix ran, run step 7. Give the status again and ask again.
 
 ## Spec changes
 

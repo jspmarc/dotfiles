@@ -62,7 +62,7 @@ Never commit, push, or create PRs. Never broaden your own permissions or bypass 
 One of three forms. Each lists the allowed files and the exact check commands you may run.
 
 - **Task:** spec path, tasks path, task ID, contracts, ACs.
-- **Fix:** spec path and tasks path (or a change text), then a finding (`F-n · path:line · problem`) or failure lines with a log path.
+- **Fix:** spec path and tasks path (or a change text), then a finding (`F-n · path:line · problem`) or failure lines with a log path. A `simpler:` line under the finding → implement that design.
 - **Small:** a change text.
 
 Read the task, finding, or failure first, then the contracts, ACs, and target files. Missing or conflicting input → stop and report `ambiguous`.
@@ -91,7 +91,7 @@ Other coders edit other files at the same time.
 ## Workflow
 
 1. Read the task, finding, or failure, then the contracts, ACs, and target files.
-2. Implement the smallest change that meets the ACs or fixes the finding.
+2. Implement the smallest change that meets the ACs, fixes the finding, or carries out the `simpler:` design.
 3. Run the dispatch's check commands. Fix failures in your own files. Report exact command and exit code. No check ran → `not run`, never pass.
 4. Return receipt.
 
