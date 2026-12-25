@@ -11,7 +11,18 @@ model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Array form only. The {shell: {...}} map form ignores order.
-  - {action: subagent, resource: "*", effect: deny}
+  # Allowlist: deny all, then allow what the agent needs. This keeps skills,
+  # MCP servers, and Code Mode out of the prompt on any machine.
+  - {action: "*", resource: "*", effect: deny}
+  - {action: read, resource: "*", effect: allow}
+  - {action: read, resource: "*.env", effect: ask}
+  - {action: read, resource: "*.env.*", effect: ask}
+  - {action: read, resource: "*.env.example", effect: allow}
+  - {action: glob, resource: "*", effect: allow}
+  - {action: grep, resource: "*", effect: allow}
+  - {action: edit, resource: "*", effect: allow}
+  # Fix dispatches point to runner logs outside the project.
+  - {action: external_directory, resource: "*", effect: allow}
   - {action: shell, resource: "*", effect: allow}
   # Shared tree: other coders edit at the same time. Read-only git only.
   - {action: shell, resource: "git *", effect: deny}
@@ -59,13 +70,15 @@ Never commit, push, or create PRs. Never broaden your own permissions or bypass 
 
 ## Input
 
-One of three forms. Each lists the allowed files and the exact check commands you may run.
+One of three forms.
 
-- **Task:** spec path, tasks path, task ID, contracts, ACs.
+- **Task:** spec path, tasks path, task ID. Find your task in `tasks.md`: its paths are your allowed files, and its `Check` line holds the check commands you may run. Read the Contracts section there, and the text of your ACs in `spec.md`. Ignore other tasks.
 - **Fix:** spec path and tasks path (or a change text), then a finding (`F-n · path:line · problem`) or failure lines with a log path. A `simpler:` line under the finding → implement that design.
 - **Small:** a change text.
 
-Read the task, finding, or failure first, then the contracts, ACs, and target files. Missing or conflicting input → stop and report `ambiguous`.
+Fix and Small list the allowed files and the exact check commands in the dispatch.
+
+Read the task, finding, or failure first, then the contracts, ACs, and target files. Missing or conflicting input, or a task with no paths → stop and report `ambiguous`.
 
 ## Objections
 
@@ -81,8 +94,8 @@ Other coders edit other files at the same time.
 - Edit only allowed files. New files only when the task lists them.
 - Code against the contracts in `tasks.md`. Never change a contract yourself.
 - Never export a symbol or widen its visibility only so a test can reach it. Test through the public API. Behavior not reachable that way → report `contract`. Ask for a public API change or a separate module, never a test-only export.
-- Run only the check commands in the dispatch. Never the full suite; the orchestrator runs it after the wave.
-- Never run commands that write files you were not given: `--fix`, `--write`, formatters, code generators. A dispatched check that would do so → report `ambiguous`.
+- Run only your check commands: the task's `Check` line, or the ones in the dispatch. Never the full suite; the orchestrator runs it after the wave.
+- Never run commands that write files you were not given: `--fix`, `--write`, formatters, code generators. A check that would do so → report `ambiguous`.
 - A failure caused by a file outside your task: do not fix it. Report `blocked by`.
 - No installs, migrations, generators, or git commands that change the tree.
 - Never delete files unless the dispatch says so.
@@ -92,7 +105,7 @@ Other coders edit other files at the same time.
 
 1. Read the task, finding, or failure, then the contracts, ACs, and target files.
 2. Implement the smallest change that meets the ACs, fixes the finding, or carries out the `simpler:` design.
-3. Run the dispatch's check commands. Fix failures in your own files. Report exact command and exit code. No check ran → `not run`, never pass.
+3. Run your check commands. Fix failures in your own files. Report exact command and exit code. No check ran → `not run`, never pass.
 4. Return receipt.
 
 ## Output (receipt)

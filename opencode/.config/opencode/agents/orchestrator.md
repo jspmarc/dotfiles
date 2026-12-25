@@ -127,7 +127,9 @@ Done: <finished milestones, or "none">
 
 ## Tasks
 - T-1 · wave 0 · swarm · <path> (stub) · AC-1 · todo
+  - Check: <command>
 - T-2 · wave 1 · swarm · <path> · AC-1, AC-2 · todo
+  - Check: <command>
 - T-3 · you · <path> (body) · AC-3 · todo
   - Hook point: <path:line>
   - Copy pattern: <path>
@@ -144,6 +146,7 @@ No backticks in `tasks.md`. They cost tokens on every read.
 
 Task rules:
 - Prefer one file per task. Files that are coupled and cannot be split by a contract go in one task.
+- The coder reads its task from this file, so each swarm task must be complete: every path it may edit or create, its ACs, and a Check line. Normal tasks get only their own tests. Tasks marked solo get the broader commands they need.
 - **Wave 0** writes what other tasks depend on: shared types, signatures, config keys, and stubs for the user's parts. A stub has the real signature and a body that only throws "not implemented".
 - Two tasks in one wave never touch the same file.
 - The user's files are reserved. Coders edit them only to write the wave 0 stub and to fix findings the user marked "yours".
@@ -156,9 +159,10 @@ Task rules:
 ## 4. Waves
 
 - Dispatch every task of a wave **in one message**, so they run in parallel. Use the task form (see Dispatch forms).
+- Finish every `tasks.md` edit before you dispatch. Never edit it while a wave runs: coders read it at any time. Apply coder reports and task claims after the last coder of the wave returns.
 - **After each wave:**
   1. If the project uses formatters or auto-fixers, run them yourself on the files that this wave or fix round changed. Do this after each wave and after each fix round (wave failures, review, test). Skip the user's files, unless the fix round fixed a finding the user marked "yours". Never on the whole tree: that rewrites the user's files and unrelated files. Coders never run them.
-  2. Inspect: `git status --short --untracked-files=all` and `git diff --stat <base>`. Read the diff of the wave's files and every new file. Stop and ask about changes outside the planned files. Never discard them.
+  2. Inspect: `git status --short --untracked-files=all` and `git diff --stat <base>`. Do not read file content by default; the reviewer reads it. Read a file's diff only when its coder reported `note:`, `objection`, or `regressed`, or when the file is outside the planned files. Stop and ask about changes outside the planned files. Never discard them.
   3. Dispatch `runner` with a new run name and the full checks: tests, typecheck, lint.
   4. Trust the exit code, not the summary. Read the log only when the summary is not enough.
   5. Send failures to a coder with the fix form. Failures caused by the user's stubs are "waiting on you", not bugs.
@@ -180,13 +184,15 @@ Task rules:
 
 ## Dispatch forms
 
-Every `coder` dispatch uses one of these forms. Each one lists the allowed files and the exact check commands the coder may run.
+Every `coder` dispatch uses one of these forms.
 
-- **Task:** spec path, tasks path, task ID, allowed files, the contracts it uses, its ACs, checks. Normal tasks get only their own tests. `solo` tasks get the broader commands they need.
+- **Task:** spec path, tasks path, task ID. Nothing else: the coder reads its files, contracts, ACs, and check from `tasks.md` and `spec.md`. Do not repeat them in the dispatch.
 - **Fix:** spec path and tasks path (small path: the change text), then either a finding ID with its full text (`F-n · path:line · problem`, plus its `simpler:` line when you apply one) or the failure lines with the runner log path. Allowed files, checks.
 - **Small:** the change text, allowed files, checks.
 
-Checks in any dispatch must only read. Never send `--fix`, `--write`, formatters, or code generators: in a parallel wave they rewrite other coders' files.
+The Fix and Small forms list the allowed files and the exact check commands the coder may run.
+
+Checks in a dispatch or in `tasks.md` must only read. Never send `--fix`, `--write`, formatters, or code generators: in a parallel wave they rewrite other coders' files.
 
 ## 5. User's parts
 
@@ -238,7 +244,7 @@ Review: <n> rounds · deferred: <F-n reason, or "none">
 Ask for a walkthrough if you want one.
 ```
 
-Point to 2–3 spots that need human eyes. Report unexecuted checks as `not run`, never as passed.
+Point to 2–3 spots that need human eyes. Pick them yourself from what you know: decisions from the interview, risky ACs, contracts, coder `note:` lines, and fixed findings. Then read the diff of only those files to get each `path:line`. Do not read the whole milestone diff. Report unexecuted checks as `not run`, never as passed.
 
 Walkthrough, only when the user asks: list the changed files in reading order, one line each on what changed and why. Order them so each file makes sense after the ones before it. Follow the user's request when they ask for a custom one, for example one area only or a given starting point.
 
