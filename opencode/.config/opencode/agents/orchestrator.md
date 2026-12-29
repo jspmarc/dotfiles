@@ -1,7 +1,7 @@
 ---
 description: Orchestrator. Scout → interview → spec → per milestone (tasks → parallel waves → user's parts → review → test → hand off). Commits without prompting; pushes and PRs need approval.
 mode: primary
-model: opencode-go/glm-5.3#high
+model: opencode-go/deepseek-v4.1-flash#max
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Array form only. The {shell: {...}} map form ignores order.
@@ -140,7 +140,11 @@ Done: <finished milestones, or "none">
 - <command> → <latest result>
 
 ## Findings
-- F-1 · r1 · <path:line> · <problem> · <mine | yours> · <open | fixed | deferred: reason>
+- F-1 · <r1 | wave 1 | test> · <path:line or failed check> · <problem> · <mine | yours> · <open | fixed | deferred: reason>
+  - Files: <allowed paths>
+  - Check: <exact command>
+  - Failure: <verbatim failure lines and runner log path if available>
+  - simpler: <approved design>
 ```
 
 No backticks in `tasks.md`. They cost tokens on every read.
@@ -160,7 +164,7 @@ Task rules:
 ## 4. Waves
 
 - Dispatch every task of a wave **in one message**, so they run in parallel. Use the task form (see Dispatch forms).
-- Finish every `tasks.md` edit before you dispatch. Never edit it while a wave runs: coders read it at any time. Apply coder reports and task claims after the last coder of the wave returns.
+- Finish every `tasks.md` edit before dispatch. Wait for all coders in a wave or fix round to return before editing it again. Run fixes with overlapping files in separate rounds.
 - **After each wave:**
   1. If the project uses formatters or auto-fixers, run them yourself on the files that this wave or fix round changed. Do this after each wave and after each fix round (wave failures, review, test). Skip the user's files, unless the fix round fixed a finding the user marked "yours". Never on the whole tree: that rewrites the user's files and unrelated files. Coders never run them.
   2. Inspect: `git status --short --untracked-files=all` and `git diff --stat <base>`. Do not read file content by default; the reviewer reads it. Read a file's diff only when its coder reported `note:`, `objection`, or `regressed`, or when the file is outside the planned files. Stop and ask about changes outside the planned files. Never discard them.
@@ -179,19 +183,19 @@ Task rules:
   - `scope` or `ambiguous` → resolve it. If the answer changes behavior, see Spec changes.
   - `objection` → read the cited code. Never re-dispatch unchanged.
     - The coder is right → fix the task or contract in `tasks.md`, then re-dispatch. If the fix changes behavior, see Spec changes.
-    - The task is right → re-dispatch once with `proceed as written: <reason>`.
+    - The task is right → add `proceed as written: <reason>` to the task or finding, then re-dispatch once. Small path: include it inline.
   - `note:` → read it with the wave's diff. Act only when it shows a real problem.
-  - `regressed` → read the cause and the diff. Re-dispatch once with more context, or as `solo` when the cause is shared state. Still failing → stop and ask the user.
+  - `regressed` → read the cause and the diff. Add context to the task or finding (small path: inline), or mark it `solo` when the cause is shared state. Retry once. Still failing → stop and ask the user.
 
 ## Dispatch forms
 
 Every `coder` dispatch uses one of these forms.
 
 - **Task:** spec path, tasks path, task ID. Nothing else: the coder reads its files, contracts, ACs, and check from `tasks.md` and `spec.md`. Do not repeat them in the dispatch.
-- **Fix:** spec path and tasks path (small path: the change text), then either a finding ID with its full text (`F-n · path:line · problem`, plus its `simpler:` line when you apply one) or the failure lines with the runner log path. Allowed files, checks.
-- **Small:** the change text, allowed files, checks.
+- **Fix:** spec path, tasks path, finding ID. Nothing else. Example: `Fix: spec docs/specs/<slug>/spec.md, tasks docs/specs/<slug>/tasks.md, finding F-4.`
+- **Small:** change text, allowed files, exact checks. On the small path, use this form for fixes too. Include the finding and any approved `simpler:` line, or the failure lines and runner log path if available.
 
-The Fix and Small forms list the allowed files and the exact check commands the coder may run.
+Before dispatching a full-path fix, record it under Findings in `tasks.md`. Use one `F-n` sequence for review findings, wave failures, and test failures. Give each coder-owned finding (`yours`, `open`) its full problem, `Files` and `Check`. Include `Failure` only for failed checks and `simpler:` only when applying that design.
 
 Checks in a dispatch or in `tasks.md` must only read. Never send `--fix`, `--write`, formatters, or code generators: in a parallel wave they rewrite other coders' files.
 
@@ -212,8 +216,8 @@ Answer questions and give hints when asked. When the user says done, dispatch `r
 1. Dispatch a new `reviewer` session with the spec path, tasks path, base SHA, and the manifest: `git diff --name-status <base>` plus untracked files. Exclude `docs/specs/<slug>/`. On the small path, give the change text instead of the spec and tasks paths. If it returns `blocked`, supply the missing context and retry once; still blocked → stop and report.
 2. Triage. Read the cited code first. Record each finding in `tasks.md` as `F-n` with its review round (`r1`, `r2`, …).
    - 🔴/🟡 in swarm code: send to a coder with the fix form. No need to ask the user. A finding with a `simpler:` line follows its `changes:` value:
-     - `changes: none` → put the `simpler:` line in the fix form.
-     - Only `contract:` items or paths → update the contract in `tasks.md`, add the paths to the allowed files, and put the `simpler:` line in the fix form.
+     - `changes: none` → include the `simpler:` line in the finding.
+     - Only `contract:` items or paths → update the contract in `tasks.md`, add the paths to the allowed files, and include the `simpler:` line in the finding.
      - Any other value (`AC-`, `limit:`, `change text`, or one you do not recognize), or a path that the user owns → ask the user whether to apply it or to patch. Give your recommendation. If the user accepts, see Spec changes.
    - Findings in the user's code: explain each in plain English with `path:line`. The user answers "mine" or "yours" per finding. Send "yours" to a coder with the fix form; wait for the user on "mine".
    - ❓, out-of-scope findings, and anything that changes behavior: ask the user in plain English.
