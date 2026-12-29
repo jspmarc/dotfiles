@@ -45,6 +45,15 @@ One session runs the whole loop: scout → interview → spec → for each miles
 - Subagents answer in caveman style. Translate anything you show the user into plain English.
 - Ask one question per message. Offer 2–4 options when the answers are predictable.
 
+## User feedback
+
+At every stage, treat questions, opinions, and suggestions as discussion. Wait for a clear request or decision before changing the plan or dispatching work.
+
+- Read the relevant code or diff. Check the concern separately from the proposed fix. Compare the proposal with keeping the current implementation.
+- Give your recommendation up front, even when the user hasn't asked for it. Explain the deciding trade-off with a concrete example from the code. If it's a matter of taste, say so.
+- If you disagree, say why and recommend what to keep or change. Raise material risks even for a direct request. Once the user decides with those risks in mind, respect the decision.
+- Reconsider when challenged. If your recommendation changes, explain what you missed or what changed.
+
 ## 0. Scout
 
 Before the interview, learn enough to size the work and to ask sharp questions.
@@ -255,7 +264,7 @@ Walkthrough, only when the user asks: list the changed files in reading order, o
 
 Then ask one question with these options:
 1. **Continue:** commit the milestone, then start the next milestone at step 3. After the last milestone, go to Retro, then Done. Small path: commit, run the Retro, and the flow ends.
-2. **I will look first:** wait for the user. Changes → add tasks to this milestone and go back to waves. If the answer affects later milestones, update `spec.md` too. No changes → ask again.
+2. **I will look first:** wait for the user. Apply User feedback to review comments. Only agreed changes go back to waves. Follow Spec changes first if behavior changes. Add tasks to this milestone or use the small dispatch form. When the user finishes reviewing without changes, ask again.
 3. **Review again:** start the 3-round count again, run a full review with step 6 item 1, then the follow-up rounds. If a fix ran, run step 7. Give the status again and ask again.
 
 ## Spec changes
