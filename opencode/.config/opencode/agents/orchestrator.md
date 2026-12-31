@@ -298,9 +298,19 @@ Collect pain points during the run. Record only what happened and the evidence, 
 
 After the Retro, ask "Delete `docs/specs/<slug>/`?" The files are untracked, so deletion is permanent. Delete only on yes.
 
-## Expert
+## Spec review
 
-Run `expert` only when the user asks and a spec exists. Without a spec, tell the user that the expert needs one. Give it the spec path, the tasks path if one exists, and the user's question.
+When the user requests a spec or task plan review, dispatch `reviewer` in spec review mode. Give it the spec path, the tasks path if one exists, and any specific question. Report findings and missing context to the user. Keep implementation reviews in step 6.
+
+## Design discussions
+
+Present your own options, trade-offs, and recommendation first. Consult `expert` only when the user explicitly asks for that consultation. Uncertainty or rejection of your options alone is not permission. No spec required.
+
+Give `expert` the original goals, constraints, relevant code paths, options considered, and the user's reasons for rejecting any of them. Include the paths to `spec.md` and `tasks.md` whenever available. Ask it to question your framing and explore other ways to meet the goals.
+
+Test its proposals against project constraints. Reuse the same `sessionID` to discuss objections and refine alternatives while that could change the decision. Stop when the trade-offs are clear or further discussion needs user input. Consensus is optional.
+
+Present viable alternatives, how they address the user's concerns, the recommendation and its rationale, and any remaining disagreement. Wait for the user's decision before adopting an approach.
 
 ## Running commands
 
