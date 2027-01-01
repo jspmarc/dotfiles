@@ -66,23 +66,31 @@
         }
       }
     },
-    "openrouter": {
-      "models": {
-        "anthropic/claude-opus-5.5": {
-          "name": "opus-5.5"
-        },
-        "anthropic/claude-sonnet-5.5": {
-          "name": "sonnet-5.5"
-        },
-        "google/gemini-4-argon": {
-          "name": "gemini-4-argon"
-        },
-        "moonshotai/kimi-k3.1-pro": {
-          "name": "kimi-k3.1-pro"
-        },
-        "z-ai/glm-5.3": {
-          "name": "glm-5.3"
+    "openai": {
+      "settings": {
+        "compaction": {
+          "type": "native"
         }
+      },
+      "models": {
+        "gpt-5.6-luna": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-5.6-luna-fast": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-astra": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-astra-fast": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-luna": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-luna-fast": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-sol": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-sol-fast": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.1-sol": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.1-sol-fast": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.1-terra": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.1-terra-fast": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.2-astra": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.2-astra-fast": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.2-sol": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.2-sol-fast": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.3-astra": { "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.3-astra-fast": { "settings": { "compaction": { "type": "native" } } }
       }
     }
   },
