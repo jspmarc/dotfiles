@@ -87,7 +87,8 @@
     }
   },
   "plugins": [
-    "./plugins/caveman"
+    "./plugins/caveman",
+    "./plugins/antigravity"
   ],
   "agents": {
     "explore": { "model": "opencode-go/muse-ember-1.1" }
