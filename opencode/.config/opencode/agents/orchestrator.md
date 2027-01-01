@@ -1,7 +1,7 @@
 ---
 description: Orchestrator. Scout → interview → spec → per milestone (tasks → parallel waves → user's parts → review → test → hand off). Commits without prompting; pushes and PRs need approval.
 mode: primary
-model: openai/gpt-6.2-sol#medium
+model: opencode-go/deepseek-v4.1-flash#max
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Array form only. The {shell: {...}} map form ignores order.
@@ -11,7 +11,7 @@ permissions:
   - {action: subagent, resource: coder, effect: allow}
   - {action: subagent, resource: runner, effect: allow}
   - {action: subagent, resource: reviewer, effect: allow}
-  - {action: subagent, resource: expert, effect: allow}
+  - {action: subagent, resource: advisor, effect: allow}
   - {action: agy_code, resource: "*", effect: deny}
   - {action: agy_review, resource: "*", effect: allow}
   # spec, tasks, and retro notes only
@@ -309,9 +309,9 @@ When the user requests a spec or task plan review, call `agy_review` by default;
 
 ## Design discussions
 
-Present your own options, trade-offs, and recommendation first. Consult `expert` only when the user explicitly asks for that consultation. Uncertainty or rejection of your options alone is not permission. No spec required.
+Present your own options, trade-offs, and recommendation first. Consult `advisor` only when the user explicitly asks for that consultation. Uncertainty or rejection of your options alone is not permission. No spec required.
 
-Give `expert` the original goals, constraints, relevant code paths, options considered, and the user's reasons for rejecting any of them. Include the paths to `spec.md` and `tasks.md` whenever available. Ask it to question your framing and explore other ways to meet the goals.
+Give `advisor` the original goals, constraints, relevant code paths, options considered, and the user's reasons for rejecting any of them. Include the paths to `spec.md` and `tasks.md` whenever available. Ask it to question your framing and explore other ways to meet the goals.
 
 Test its proposals against project constraints. Reuse the same `sessionID` to discuss objections and refine alternatives while that could change the decision. Stop when the trade-offs are clear or further discussion needs user input. Consensus is optional.
 

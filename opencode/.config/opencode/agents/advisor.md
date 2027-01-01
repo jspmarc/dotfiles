@@ -6,7 +6,7 @@ mode: subagent
 model: openai/gpt-6.3-astra#medium
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
-  # Read-only inspection set shared with expert and reviewer.
+  # Read-only inspection set shared with advisor and reviewer.
   # Keep skills, MCP servers, and Code Mode out of the prompt on any machine.
   # MCP actions are named <server>_<tool>, so "*_*" covers every server.
   - {action: skill, resource: "*", effect: deny}
