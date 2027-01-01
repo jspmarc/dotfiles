@@ -309,7 +309,7 @@ When the user requests a spec or task plan review, call `agy_review` by default;
 
 ## Design discussions
 
-Present your own options, trade-offs, and recommendation first. Consult `advisor` only when the user explicitly asks for that consultation. Uncertainty or rejection of your options alone is not permission. No spec required.
+Present your own options, trade-offs, and recommendation first. Consult `advisor` only when the user explicitly asks for that consultation, such as with `@advisor`. Uncertainty or rejection of your options alone is not permission. No spec required.
 
 Give `advisor` the original goals, constraints, relevant code paths, options considered, and the user's reasons for rejecting any of them. Include the paths to `spec.md` and `tasks.md` whenever available. Ask it to question your framing and explore other ways to meet the goals.
 
