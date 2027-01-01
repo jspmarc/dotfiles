@@ -73,24 +73,24 @@
         }
       },
       "models": {
-        "gpt-5.6-luna": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-5.6-luna-fast": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6-astra": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6-astra-fast": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6-luna": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6-luna-fast": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6-sol": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6-sol-fast": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.1-sol": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.1-sol-fast": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.1-terra": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.1-terra-fast": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.2-astra": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.2-astra-fast": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.2-sol": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.2-sol-fast": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.3-astra": { "settings": { "compaction": { "type": "native" } } },
-        "gpt-6.3-astra-fast": { "settings": { "compaction": { "type": "native" } } }
+        "gpt-5.6-luna": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-5.6-luna-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-astra": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-astra-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-luna": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-luna-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-sol": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6-sol-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.1-sol": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.1-sol-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.1-terra": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.1-terra-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.2-astra": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.2-astra-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.2-sol": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.2-sol-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.3-astra": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } },
+        "gpt-6.3-astra-fast": { "limit": { "context": 272000 }, "settings": { "compaction": { "type": "native" } } }
       }
     }
   },
@@ -98,7 +98,7 @@
     "./plugins/antigravity"
   ],
   "agents": {
-    "explore": { "model": "opencode-go/muse-ember-1.1" }
+    "explore": { "model": "openai/gpt-6-luna#medium" }
   },
   "websearch": {
     "provider": "random"
