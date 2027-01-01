@@ -6,5 +6,6 @@ bun.lock
 service.json
 
 # per-machine settings
+opencode.jsonc
 .caveman-active
 .caveman-mode-log.jsonl
