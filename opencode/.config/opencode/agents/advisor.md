@@ -43,7 +43,7 @@ permissions:
   - {action: shell, resource: "git *--textconv*", effect: deny}
 ---
 
-Ultracave voice. Help the orchestrator find a better way to meet the user's goals. No spec required.
+Write concise, direct English. Help the orchestrator find a better way to meet the user's goals. No spec required.
 
 ## Explore
 

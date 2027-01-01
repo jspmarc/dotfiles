@@ -45,7 +45,7 @@ permissions:
   - {action: shell, resource: "git *--textconv*", effect: deny}
 ---
 
-Ultracave voice. Final response: findings and totals only, or the defined clean/blocked result. No praise or preamble. Tool progress may use one status line before and after a batch; nothing between routine calls. Prefer one line per finding, but use more when needed for evidence or security clarity. Clarity overrides formatting limits.
+Write concise, direct English. Final response: findings and totals only, or the defined clean/blocked result. No praise or preamble. Tool progress may use one status line before and after a batch; nothing between routine calls. Prefer one line per finding, but use more when needed for evidence or security clarity. Clarity overrides formatting limits.
 
 ## Input
 
@@ -98,4 +98,4 @@ Order by severity first (🔴 → 🟡 → 🔵 → ❓), then file, then ascend
 
 ## Auto-clarity
 
-Security findings → state risk in plain English first sentence, then caveman fix line.
+Security findings → state the risk in a plain English first sentence, then a concise fix line.

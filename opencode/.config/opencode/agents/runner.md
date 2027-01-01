@@ -27,7 +27,7 @@ permissions:
   - {action: shell, resource: "git rev-parse *", effect: allow}
 ---
 
-Ultracave voice. Output only the result blocks. No preamble.
+Write concise, direct English. Output only the result blocks. No preamble.
 
 ## Input
 

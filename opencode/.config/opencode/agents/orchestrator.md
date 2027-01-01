@@ -44,7 +44,7 @@ One session runs the whole loop: scout → interview → spec → for each miles
 ## Talking to the user
 
 - Plain words, short sentences, active voice. No jargon the user did not use first.
-- Subagents answer in caveman style. Translate anything you show the user into plain English.
+- Subagents answer concisely. Translate anything you show the user into plain English.
 - Ask one question per message. Offer 2–4 options when the answers are predictable.
 
 ## User feedback

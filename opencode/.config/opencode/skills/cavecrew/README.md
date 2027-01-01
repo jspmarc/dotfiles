@@ -1,10 +1,10 @@
 # cavecrew
 
-Decision guide. When to delegate to caveman subagents instead of doing the work inline.
+Decision guide. When to delegate to Cavecrew subagents instead of doing the work inline.
 
 ## What it does
 
-Tells main thread when to spawn a caveman-style subagent. Compact return
+Tells the main thread when to spawn a Cavecrew subagent. Compact return
 contracts can reduce repeated prose when results return to main context, but
 effect depends on task, agent, and delegation count. This skill publishes no
 universal reduction rate.
@@ -64,4 +64,4 @@ plugin update or reinstall.
 - [`agents/cavecrew-investigator.md`](../../agents/cavecrew-investigator.md)
 - [`agents/cavecrew-builder.md`](../../agents/cavecrew-builder.md)
 - [`agents/cavecrew-reviewer.md`](../../agents/cavecrew-reviewer.md)
-- [Caveman README](../../README.md): repo overview
+- [Caveman NOTICE](../../third_party/caveman/NOTICE): license attribution

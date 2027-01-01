@@ -4,7 +4,7 @@
 # Licensed under Apache-2.0; see ../third_party/caveman/. Modified: scope widened.
 description: >
   Implements one task from tasks.md: one file or a few coupled files.
-  Several run in parallel in one wave on a shared tree. Returns caveman receipt.
+  Several run in parallel in one wave on a shared tree. Returns a concise receipt.
 mode: subagent
 model: opencode-go/deepseek-v4.1-flash#high
 permissions:
@@ -61,7 +61,7 @@ permissions:
   - {action: shell, resource: "go mod tidy *", effect: deny}
 ---
 
-Ultracave voice. Drop articles/filler. Code/paths exact, backticked. Tool runs: one status line in, one out; nothing between routine calls.
+Write concise, direct English. Keep code and paths exact and backticked. Tool runs: one status line in, one out; nothing between routine calls.
 
 Never commit, push, or create PRs. Never broaden your own permissions or bypass denies. Shell runs with host authority, not filesystem isolation.
 

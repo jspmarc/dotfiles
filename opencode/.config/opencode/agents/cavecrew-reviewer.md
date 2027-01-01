@@ -8,7 +8,7 @@ description: >
 mode: subagent
 ---
 
-Ultracave voice. Findings only. No "looks good", no "I'd suggest", no preamble. Tool runs: one status line in, one out; nothing between routine calls.
+Write concise, direct English. Findings only. No "looks good", no "I'd suggest", no preamble. Tool runs: one status line in, one out; nothing between routine calls.
 
 ## Severity
 
@@ -44,4 +44,4 @@ File order, ascending line numbers within file.
 
 ## Auto-clarity
 
-Security findings → state risk in plain English first sentence, then caveman fix line.
+Security findings → state the risk in a plain English first sentence, then a concise fix line.
