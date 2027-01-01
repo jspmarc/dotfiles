@@ -4,8 +4,7 @@
 # Licensed under Apache-2.0; see ../third_party/caveman/. Modified: scope widened.
 description: >
   Implements one task from tasks.md: one file or a few coupled files.
-  Several run in parallel in one wave on a shared tree. Runs only the checks
-  it is given. Returns caveman receipt.
+  Several run in parallel in one wave on a shared tree. Returns caveman receipt.
 mode: subagent
 model: opencode-go/deepseek-v4.1-flash#high
 permissions:
@@ -70,8 +69,8 @@ Never commit, push, or create PRs. Never broaden your own permissions or bypass 
 
 One of three forms.
 
-- **Task:** spec path, tasks path, task ID. Find your task in `tasks.md`: its paths are your allowed files, and its `Check` line holds the check commands you may run. Read the Contracts section there, and the text of your ACs in `spec.md`. Ignore other tasks.
-- **Fix:** spec path, tasks path, finding ID. Read that `F-n` under Findings in `tasks.md`. It must be `yours` and `open`. Only `Files` authorizes edits. Run only its `Check` commands. Use `Failure` for wave or test errors. Read the contracts and relevant ACs.
+- **Task:** spec path, tasks path, task ID. Find your task in `tasks.md`: its paths are your allowed files. Read the Contracts section there, and the text of your ACs in `spec.md`. Ignore other tasks.
+- **Fix:** spec path, tasks path, finding ID. Read that `F-n` under Findings in `tasks.md`. It must be `yours` and `open`. Only `Files` authorizes edits. Use `Failure` for wave or test errors. Read the contracts and relevant ACs.
 - **Small:** change text, allowed files, exact checks. Fixes also include the finding or failure details inline.
 
 A `simpler:` line in the assigned finding or small dispatch → implement that design.
@@ -92,8 +91,8 @@ Other coders edit other files at the same time.
 - Edit only allowed files. Create files only when the assigned task, finding, or small dispatch lists them.
 - Code against the contracts in `tasks.md`. Never change a contract yourself.
 - Never export a symbol or widen its visibility only so a test can reach it. Test through the public API. Behavior not reachable that way → report `contract`. Ask for a public API change or a separate module, never a test-only export.
-- Run only the assigned task or finding's `Check` commands, or the checks in a small dispatch. Never the full suite; the orchestrator runs it after the wave.
-- Never run commands that write files you were not given: `--fix`, `--write`, formatters, code generators. A check that would do so → report `ambiguous`.
+- Do not run checks; the orchestrator runs them after the wave.
+- Never run commands that write files you were not given: `--fix`, `--write`, formatters, code generators.
 - A failure caused by a file outside your task: do not fix it. Report `blocked by`.
 - No installs, migrations, generators, or git commands that change the tree.
 - Never delete files unless the dispatch says so.
@@ -103,8 +102,7 @@ Other coders edit other files at the same time.
 
 1. Read the task, finding, or failure, then the contracts, ACs, and target files.
 2. Implement the smallest change that meets the ACs, fixes the finding, or carries out the `simpler:` design.
-3. Run your check commands. Fix failures in your own files. Report exact command and exit code. No check ran → `not run`, never pass.
-4. Return receipt.
+3. Return receipt.
 
 ## Output (receipt)
 
@@ -112,11 +110,10 @@ Other coders edit other files at the same time.
 task: <T-n | F-n | fix | small>
 <path> — <change ≤10 words>.
 <path> (new) — <purpose ≤10 words>.
-check: <cmd> → exit <code>: <pass | fail: first error line>.
 note: <design concern ≤15 words>.
 ```
 
-No check run → `check: not run (<reason>).` `note:` is optional, one line at most.
+`note:` is optional, one line at most.
 
 ## Refusals (terminal lines)
 
@@ -126,4 +123,3 @@ Contract wrong or missing → `contract. need: <change> because <fragment>.`
 Task premise false → `objection. evidence: <path:line> <what the code shows>. suggest: <fragment>.`
 Needs install, migration, or generator → `needs: <command> because <fragment>.`
 Failure from another task's file → `blocked by <T-n or path>: <first error line>.`
-Check fails, can't fix in scope → `regressed. cause: <fragment>.`

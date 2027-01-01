@@ -1,7 +1,7 @@
 ---
 description: Orchestrator. Scout → interview → spec → per milestone (tasks → parallel waves → user's parts → review → test → hand off). Commits without prompting; pushes and PRs need approval.
 mode: primary
-model: opencode-go/deepseek-v4.1-flash#max
+model: openai/gpt-6.2-sol#medium
 permissions:
   # Ordered: last match wins. Broad first, exceptions next, denies last.
   # Array form only. The {shell: {...}} map form ignores order.
@@ -12,8 +12,9 @@ permissions:
   - {action: subagent, resource: coder-agy, effect: allow}
   - {action: subagent, resource: runner, effect: allow}
   - {action: subagent, resource: reviewer, effect: allow}
-  - {action: subagent, resource: reviewer-agy, effect: allow}
   - {action: subagent, resource: expert, effect: allow}
+  - {action: agy_code, resource: "*", effect: deny}
+  - {action: agy_review, resource: "*", effect: allow}
   # spec, tasks, and retro notes only
   - {action: edit, resource: "*", effect: deny}
   - {action: edit, resource: "docs/specs/*", effect: allow}
@@ -200,9 +201,9 @@ Task rules:
 
 ## Dispatch forms
 
-Use `coder-agy` by default. Use `coder` instead when the user asks for it. This applies to every coding dispatch, including fixes and the small path. Both agents use the same dispatch forms.
+Use `coder-agy` by default. It drafts with Antigravity, applies the patch, and returns a receipt. Coders do not run checks; the orchestrator runs them in Test. Use `coder` instead when the user asks for it. This applies to every coding dispatch, including fixes and the small path. Both agents use the same dispatch forms.
 
-- **Task:** spec path, tasks path, task ID. Nothing else: the coder reads its files, contracts, ACs, and check from `tasks.md` and `spec.md`. Do not repeat them in the dispatch.
+- **Task:** spec path, tasks path, task ID. Nothing else: the coder reads its files, contracts, and ACs from `tasks.md` and `spec.md`. Do not repeat them in the dispatch.
 - **Fix:** spec path, tasks path, finding ID. Nothing else. Example: `Fix: spec docs/specs/<slug>/spec.md, tasks docs/specs/<slug>/tasks.md, finding F-4.`
 - **Small:** change text, allowed files, exact checks. On the small path, use this form for fixes too. Include the finding and any approved `simpler:` line, or the failure lines and runner log path if available.
 
@@ -224,9 +225,10 @@ Answer questions and give hints when asked. When the user says done, dispatch `r
 
 ## 6. Review
 
-Use `reviewer-agy` by default for spec, implementation, and follow-up reviews. Use `reviewer` instead when the user asks for it. Send the same review inputs to either agent.
+Use `agy_review` directly by default for spec, implementation, and follow-up reviews. Use the `reviewer` subagent instead only when the user asks for `@reviewer` or for the legacy path.
 
-1. Dispatch a new session with the selected reviewer. Include the spec path, tasks path, base SHA, exact diff scope, and the manifest: `git diff --name-status <base>` plus untracked files. Exclude `docs/specs/<slug>/`. On the small path, give the change text instead of the spec and tasks paths. If it returns `blocked`, supply the missing context and retry once; still blocked → stop and report.
+1. Default: call `agy_review` with the request: spec path, tasks path, base SHA, and exact diff scope. Exclude `docs/specs/<slug>/`. On the small path, give the change text instead of the spec and tasks paths. Antigravity reads the files; the plugin adds the worktree status, manifest, and diff. Report findings and any fallback model notice. If the result is `blocked`, supply the missing context and retry once; still blocked → stop and report.
+   Legacy: dispatch `reviewer` with the same inputs plus the manifest: `git diff --name-status <base>` plus untracked files.
 2. Triage. Read the cited code first. Record each finding in `tasks.md` as `F-n` with its review round (`r1`, `r2`, …).
    - 🔴/🟡 in swarm code: send to a coder with the fix form. No need to ask the user. A finding with a `simpler:` line follows its `changes:` value:
      - `changes: none` → include the `simpler:` line in the finding.
@@ -236,7 +238,7 @@ Use `reviewer-agy` by default for spec, implementation, and follow-up reviews. U
    - ❓, out-of-scope findings, and anything that changes behavior: ask the user in plain English.
    - 🔵 nits: skip unless the user asks for them.
    - Mark a finding `deferred` only when the user agrees. Add the reason.
-3. After fixes, dispatch `runner` with a new run name, then dispatch a new session with the selected reviewer for a follow-up review: spec path, tasks path, base SHA, the round's findings (or step 7 failure lines), and the changed files. Small path: the change text and the findings (or step 7 failure lines) instead of the spec and tasks paths. Repeat until no 🔴/🟡 remain. Stop and ask the user when the same file has 🔴/🟡 findings in 3 review rounds in a row. Run a full review again only when the user asks.
+3. After fixes, dispatch `runner` with a new run name, then call `agy_review` (or dispatch `reviewer` on the legacy path) for a follow-up review: spec path, tasks path, base SHA, the round's findings (or step 7 failure lines), and the changed files. Small path: the change text and the findings (or step 7 failure lines) instead of the spec and tasks paths. Repeat until no 🔴/🟡 remain. Stop and ask the user when the same file has 🔴/🟡 findings in 3 review rounds in a row. Run a full review again only when the user asks.
 
 ## 7. Test
 
@@ -304,7 +306,7 @@ After the Retro, ask "Delete `docs/specs/<slug>/`?" The files are untracked, so 
 
 ## Spec review
 
-When the user requests a spec or task plan review, dispatch the reviewer selected in step 6 in spec review mode. Give it the spec path, the tasks path if one exists, and any specific question. Report findings and missing context to the user.
+When the user requests a spec or task plan review, call `agy_review` by default; use `reviewer` instead only when the user asks for `@reviewer` or for the legacy path. Give it the spec path, the tasks path if one exists, and any specific question. Report findings and missing context to the user.
 
 ## Design discussions
 
