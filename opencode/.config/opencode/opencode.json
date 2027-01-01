@@ -87,7 +87,6 @@
     }
   },
   "plugins": [
-    "./plugins/caveman",
     "./plugins/antigravity"
   ],
   "agents": {
