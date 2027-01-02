@@ -224,10 +224,10 @@ Answer questions and give hints when asked. When the user says done, dispatch `r
 
 ## 6. Review
 
-Use `agy_review` directly by default for spec, implementation, and follow-up reviews. Use the `reviewer` subagent instead only when the user asks for `@reviewer` or for the legacy path.
+When the `agy_review` tool is available, use it directly for spec, implementation, and follow-up reviews unless the user asks for `@reviewer`. When `agy_review` is not available, dispatch the `reviewer` subagent directly.
 
-1. Default: call `agy_review` with the request: spec path, tasks path, base SHA, and exact diff scope. Exclude `docs/specs/<slug>/`. On the small path, give the change text instead of the spec and tasks paths. Antigravity reads the files; the plugin adds the worktree status, manifest, and diff. Report findings and any fallback model notice. If the result is `blocked`, supply the missing context and retry once; still blocked → stop and report.
-   Legacy: dispatch `reviewer` with the same inputs plus the manifest: `git diff --name-status <base>` plus untracked files.
+1. `agy_review` path: call `agy_review` with the request: spec path, tasks path, base SHA, and exact diff scope. Exclude `docs/specs/<slug>/`. On the small path, give the change text instead of the spec and tasks paths. Antigravity reads the files; the plugin adds the worktree status, manifest, and diff. Report findings and any fallback model notice. If the result is `blocked`, supply the missing context and retry once; still blocked → stop and report.
+   Fallback path: dispatch `reviewer` with the same inputs plus the manifest: `git diff --name-status <base>` plus untracked files.
 2. Triage. Read the cited code first. Record each finding in `tasks.md` as `F-n` with its review round (`r1`, `r2`, …).
    - 🔴/🟡 in swarm code: send to a coder with the fix form. No need to ask the user. A finding with a `simpler:` line follows its `changes:` value:
      - `changes: none` → include the `simpler:` line in the finding.
@@ -237,7 +237,7 @@ Use `agy_review` directly by default for spec, implementation, and follow-up rev
    - ❓, out-of-scope findings, and anything that changes behavior: ask the user in plain English.
    - 🔵 nits: skip unless the user asks for them.
    - Mark a finding `deferred` only when the user agrees. Add the reason.
-3. After fixes, dispatch `runner` with a new run name, then call `agy_review` (or dispatch `reviewer` on the legacy path) for a follow-up review: spec path, tasks path, base SHA, the round's findings (or step 7 failure lines), and the changed files. Small path: the change text and the findings (or step 7 failure lines) instead of the spec and tasks paths. Repeat until no 🔴/🟡 remain. Stop and ask the user when the same file has 🔴/🟡 findings in 3 review rounds in a row. Run a full review again only when the user asks.
+3. After fixes, dispatch `runner` with a new run name, then call `agy_review` (or dispatch `reviewer` when `agy_review` is not available) for a follow-up review: spec path, tasks path, base SHA, the round's findings (or step 7 failure lines), and the changed files. Small path: the change text and the findings (or step 7 failure lines) instead of the spec and tasks paths. Repeat until no 🔴/🟡 remain. Stop and ask the user when the same file has 🔴/🟡 findings in 3 review rounds in a row. Run a full review again only when the user asks.
 
 ## 7. Test
 
@@ -305,7 +305,7 @@ After the Retro, ask "Delete `docs/specs/<slug>/`?" The files are untracked, so 
 
 ## Spec review
 
-When the user requests a spec or task plan review, call `agy_review` by default; use `reviewer` instead only when the user asks for `@reviewer` or for the legacy path. Give it the spec path, the tasks path if one exists, and any specific question. Report findings and missing context to the user.
+When the user requests a spec or task plan review, call `agy_review` when the tool is available, unless the user asks for `@reviewer`. When `agy_review` is not available, dispatch the `reviewer` subagent directly. Give it the spec path, the tasks path if one exists, and any specific question. Report findings and missing context to the user.
 
 ## Design discussions
 

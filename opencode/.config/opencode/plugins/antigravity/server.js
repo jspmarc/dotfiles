@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process"
-import { readFile } from "node:fs/promises"
+import { access, constants, readFile, stat } from "node:fs/promises"
+import path from "node:path"
 
 const roles = [
   { name: "agy_review", policy: "reviewer", model: "gemini-4-neon-high", fallback: "claude-opus-5-5-high" },
@@ -149,9 +150,29 @@ function coderDraft(response) {
   return { content: JSON.stringify(note ? { diff: draft.diff, note } : { diff: draft.diff }, null, 2) }
 }
 
+function agyDisabled() {
+  const flag = process.env.OPENCODE_DISABLE_AGY?.toLowerCase()
+  return flag === "1" || flag === "true"
+}
+
+async function agyOnPath() {
+  const dirs = (process.env.PATH ?? "").split(path.delimiter).filter(Boolean)
+  for (const dir of dirs) {
+    const candidate = path.join(dir, "agy")
+    try {
+      await access(candidate, constants.X_OK)
+      if ((await stat(candidate)).isFile()) return true
+    } catch {
+      // Missing or unreadable entry; keep scanning PATH.
+    }
+  }
+  return false
+}
+
 export default {
   id: "antigravity",
   async setup(ctx) {
+    if (agyDisabled() || !(await agyOnPath())) return
     await ctx.tool.transform((editor) => {
       for (const { name, policy, model, fallback } of roles) {
         editor.add({
